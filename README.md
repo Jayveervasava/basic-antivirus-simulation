@@ -1,6 +1,6 @@
 # Basic Antivirus Simulation
 
-[![tests](https://github.com/jayveerv/basic-antivirus-simulation/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveerv/basic-antivirus-simulation/actions/workflows/tests.yml)
+[![tests](https://github.com/jayveervasava/basic-antivirus-simulation/actions/workflows/tests.yml/badge.svg)](https://github.com/jayveervasava/basic-antivirus-simulation/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -33,7 +33,7 @@ Built as a SkillFied Mentor cyber security internship project by **Jayveer Vasav
 
 ### How is this different from my Static File Inspector?
 
-[static-file-inspector](https://github.com/jayveerv/static-file-inspector) produces a one-off analysis report for a single file. This project is a **scanning engine**: a signature database, a rule engine, a scoring model with verdicts, folder scans, quarantine with restore, real-time monitoring and scan history.
+[static-file-inspector](https://github.com/jayveervasava/static-file-inspector) produces a one-off analysis report for a single file. This project is a **scanning engine**: a signature database, a rule engine, a scoring model with verdicts, folder scans, quarantine with restore, real-time monitoring and scan history.
 
 ---
 
