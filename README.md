@@ -262,3 +262,24 @@ The hosted demo runs in public mode: each visitor gets a private workspace that 
 ## License
 
 [MIT](LICENSE) &copy; 2026 Jayveer Vasava
+
+
+## v2 and evaluation (Dec 2026)
+
+**New: similarity signatures.** A signature can now carry a TLSH digest. A file whose TLSH distance to a
+signature is 70 or less is reported as a *variant* (+70 points), so a re-packed or slightly changed copy is
+still caught when the exact SHA-256 no longer matches. Needs `py-tlsh` (optional; without it the engine works as before).
+
+**Evaluation** (`experiments/evaluate.py`, read-only, nothing executed): 959 Windows malware files from
+171 families (theZoo) and 709 benign DLL/EXE files from PyPI wheels. Samples are not in this repo.
+
+| Engine layer (score >= 30) | Malware flagged | Benign flagged |
+|---|---|---|
+| Rules only | 16.1% | 1.4% |
+| Heuristics only | 19.2% | 0.3% |
+| Full engine | 68.1% | 2.4% |
+
+Signatures (half of the families known): exact SHA-256 caught 0% of modified copies and 0% of new samples;
+TLSH at distance 70 caught 100% of modified copies, 61% of new samples from known families,
+2.5% of unseen families and 0.0% of benign files.
+Only 10% of malware reaches the Malicious verdict (70+): use Suspicious as the alert level.

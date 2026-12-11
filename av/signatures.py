@@ -21,6 +21,22 @@ def bytes_hashes(data):
     return {"md5": hashlib.md5(data).hexdigest(), "sha256": hashlib.sha256(data).hexdigest()}
 
 
+try:  # optional: fuzzy (similarity) signatures, v2
+    import tlsh as _tlsh
+except ImportError:  # pragma: no cover
+    _tlsh = None
+
+TLSH_THRESHOLD = 70  # TLSH distance at or below which a file counts as a variant of a signature
+
+
+def tlsh_of(data):
+    """TLSH similarity digest of a byte string, or None (file too small/uniform, or tlsh missing)."""
+    if _tlsh is None or len(data) < 256:
+        return None
+    h = _tlsh.hash(data)
+    return h if h and h != "TNULL" else None
+
+
 class SignatureDB:
     """A small JSON signature database.
 
@@ -39,6 +55,7 @@ class SignatureDB:
 
     def _index(self):
         self.by_sha256, self.by_md5 = {}, {}
+        self.fuzzy = [s for s in self.data.get("signatures", []) if s.get("tlsh")]
         for sig in self.data.get("signatures", []):
             if sig.get("sha256"):
                 self.by_sha256[sig["sha256"].lower()] = sig
@@ -62,11 +79,13 @@ class SignatureDB:
             return dict(sig, matched_on="md5")
         return None
 
-    def add(self, name, sha256=None, md5=None, severity="high", mitre="", description="", save=True):
+    def add(self, name, sha256=None, md5=None, severity="high", mitre="", description="", save=True, tlsh=None):
         if not (sha256 or md5):
             raise ValueError("a signature needs a sha256 or md5 hash")
         sig = {"name": name, "sha256": (sha256 or "").lower(), "md5": (md5 or "").lower(),
                "severity": severity, "mitre": mitre, "description": description}
+        if tlsh:
+            sig["tlsh"] = tlsh
         self.data.setdefault("signatures", []).append(sig)
         self._index()
         if save:
@@ -75,3 +94,18 @@ class SignatureDB:
                 json.dump(self.data, fh, indent=2)
             os.replace(tmp, self.path)
         return sig
+
+
+    def match_similar(self, digest, threshold=TLSH_THRESHOLD):
+        """v2: closest fuzzy signature within `threshold` TLSH distance, or None.
+        Catches re-packed or slightly changed variants that exact hashes miss."""
+        if not digest or _tlsh is None or not self.fuzzy:
+            return None
+        best, best_d = None, None
+        for sig in self.fuzzy:
+            d = _tlsh.diff(digest, sig["tlsh"])
+            if best_d is None or d < best_d:
+                best, best_d = sig, d
+        if best_d is not None and best_d <= threshold:
+            return dict(best, matched_on="tlsh", distance=best_d)
+        return None

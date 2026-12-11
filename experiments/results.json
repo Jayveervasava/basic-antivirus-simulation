@@ -1,0 +1,234 @@
+{
+ "E1_layers": {
+  "rules only": {
+   "suspicious_30": {
+    "tp": 154,
+    "fp": 10,
+    "fn": 805,
+    "tn": 699,
+    "precision": 0.9390243902439024,
+    "recall": 0.16058394160583941,
+    "fpr": 0.014104372355430184,
+    "f1": 0.27426536064113977
+   },
+   "malicious_70": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 945,
+    "tn": 709,
+    "precision": 1.0,
+    "recall": 0.014598540145985401,
+    "fpr": 0.0,
+    "f1": 0.028776978417266185
+   }
+  },
+  "heuristics only": {
+   "suspicious_30": {
+    "tp": 184,
+    "fp": 2,
+    "fn": 775,
+    "tn": 707,
+    "precision": 0.989247311827957,
+    "recall": 0.19186652763295098,
+    "fpr": 0.0028208744710860366,
+    "f1": 0.32139737991266376
+   },
+   "malicious_70": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 959,
+    "tn": 709,
+    "precision": 0,
+    "recall": 0.0,
+    "fpr": 0.0,
+    "f1": 0
+   }
+  },
+  "full engine": {
+   "suspicious_30": {
+    "tp": 653,
+    "fp": 17,
+    "fn": 306,
+    "tn": 692,
+    "precision": 0.9746268656716418,
+    "recall": 0.6809176225234619,
+    "fpr": 0.023977433004231313,
+    "f1": 0.8017188459177408
+   },
+   "malicious_70": {
+    "tp": 98,
+    "fp": 2,
+    "fn": 861,
+    "tn": 707,
+    "precision": 0.98,
+    "recall": 0.10218978102189781,
+    "fpr": 0.0028208744710860366,
+    "f1": 0.1850802644003777
+   }
+  },
+  "per_check": [
+   [
+    "Windows_Executable_Header",
+    1.0,
+    1.0
+   ],
+   [
+    "H: Suspicious API names",
+    0.8185610010427529,
+    0.6445698166431594
+   ],
+   [
+    "H: Suspicious strings",
+    0.7278415015641293,
+    0.6657263751763046
+   ],
+   [
+    "H: High-entropy PE sections",
+    0.16058394160583941,
+    0.005641748942172073
+   ],
+   [
+    "H: High entropy",
+    0.10531803962460896,
+    0.0
+   ],
+   [
+    "Registry_Run_Key_Persistence",
+    0.05005213764337852,
+    0.0
+   ],
+   [
+    "Process_Injection_APIs",
+    0.049009384775808136,
+    0.0028208744710860366
+   ],
+   [
+    "UPX_Packer_Sections",
+    0.04171011470281543,
+    0.0
+   ],
+   [
+    "H: Packer section names",
+    0.040667361835245046,
+    0.0
+   ],
+   [
+    "PowerShell_Download_Cradle",
+    0.023983315954118872,
+    0.0
+   ],
+   [
+    "Keylogger_APIs",
+    0.010427528675703858,
+    0.011283497884344146
+   ],
+   [
+    "H: Malformed PE header",
+    0.008342022940563087,
+    0.0
+   ],
+   [
+    "Ransom_Note_Text",
+    0.0020855057351407717,
+    0.0
+   ],
+   [
+    "Shadow_Copy_Deletion",
+    0.0020855057351407717,
+    0.0
+   ],
+   [
+    "EICAR_Test_String",
+    0.0010427528675703858,
+    0.0
+   ]
+  ]
+ },
+ "corpus": {
+  "malware": 959,
+  "benign": 709,
+  "families": 171
+ },
+ "E4_throughput": {
+  "files": 1668,
+  "seconds": 202.7565384,
+  "files_per_s": 8.226615097903052,
+  "mb": 984.3015308380127
+ },
+ "E2_signatures": {
+  "train_samples": 328,
+  "train_with_tlsh": 328,
+  "test_same_family": 306,
+  "test_unseen_family": 325,
+  "benign": 709,
+  "tlsh_coverage": 1.0,
+  "exact_sha256": {
+   "mutated_copies": 0.0,
+   "same_family_new_samples": 0.0,
+   "unseen_family": 0.0,
+   "benign_fp": 0.0
+  },
+  "tlsh": {
+   "10": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.49673202614379086,
+    "unseen_family": 0.0,
+    "benign_fp": 0.0
+   },
+   "20": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.5294117647058824,
+    "unseen_family": 0.0,
+    "benign_fp": 0.0
+   },
+   "30": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.5392156862745098,
+    "unseen_family": 0.003076923076923077,
+    "benign_fp": 0.0
+   },
+   "40": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.545751633986928,
+    "unseen_family": 0.003076923076923077,
+    "benign_fp": 0.0
+   },
+   "50": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.5784313725490197,
+    "unseen_family": 0.003076923076923077,
+    "benign_fp": 0.0
+   },
+   "70": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.6078431372549019,
+    "unseen_family": 0.024615384615384615,
+    "benign_fp": 0.0
+   },
+   "100": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.6535947712418301,
+    "unseen_family": 0.09230769230769231,
+    "benign_fp": 0.00846262341325811
+   },
+   "150": {
+    "mutated_copies": 1.0,
+    "same_family_new_samples": 0.7941176470588235,
+    "unseen_family": 0.39384615384615385,
+    "benign_fp": 0.24823695345557123
+   }
+  }
+ },
+ "E3_monitor_latency": {
+  "0.5": {
+   "mean_s": 0.2797072448999984,
+   "max_s": 0.3152728569999681,
+   "n": 10
+  },
+  "2.0": {
+   "mean_s": 1.132113162800033,
+   "max_s": 1.2607880520000663,
+   "n": 10
+  }
+ }
+}

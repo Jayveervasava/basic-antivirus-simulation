@@ -6,7 +6,7 @@ import uuid
 
 from .heuristics import analyse, file_type, entropy
 from .rules import RuleSet
-from .signatures import SignatureDB, file_hashes
+from .signatures import SignatureDB, file_hashes, tlsh_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_SIGNATURES = os.path.join(ROOT, "data", "signatures.json")
@@ -56,6 +56,12 @@ class Scanner:
             result["signature"] = sig
             score = 100
             result["reasons"].append({"source": "Signature", "detail": f"{sig['name']} (matched {sig['matched_on'].upper()})", "points": 100})
+        else:
+            near = self.signatures.match_similar(tlsh_of(data))
+            if near:
+                result["signature"] = near
+                score += 70
+                result["reasons"].append({"source": "Similarity", "detail": f"variant of {near['name']} (TLSH distance {near['distance']})", "points": 70})
 
         for hit in self.rules.scan(data):
             pts = RULE_POINTS[hit["severity"]]
